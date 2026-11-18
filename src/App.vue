@@ -4,6 +4,8 @@ import Map from 'ol/Map.js'
 import OSM from 'ol/source/OSM.js'
 import TileLayer from 'ol/layer/Tile.js'
 import View from 'ol/View.js'
+// src/App.vue <script setup>
+import 'ol/ol.css'
 
 // create map onMounted to make sure the map div is already existing
 onMounted(() => {
