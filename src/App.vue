@@ -1,15 +1,34 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { onMounted } from 'vue'
+import Map from 'ol/Map.js'
+import OSM from 'ol/source/OSM.js'
+import TileLayer from 'ol/layer/Tile.js'
+import View from 'ol/View.js'
+
+// create map onMounted to make sure the map div is already existing
+onMounted(() => {
+  new Map({
+    target: 'map',
+    layers: [
+      new TileLayer({
+        source: new OSM(),
+      }),
+    ],
+    view: new View({
+      center: [1130469, 7233453], // Kiel
+      zoom: 13,
+    }),
+  })
+})
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a
-      href="https://vuejs.org/"
-      target="_blank"
-      rel="noopener"
-    >vuejs.org</a> to read the
-    documentation
-  </p>
+  <div id="map" />
 </template>
 
-<style scoped></style>
+<style scoped>
+#map {
+  width: 100%;
+  height: 100vh;
+}
+</style>
