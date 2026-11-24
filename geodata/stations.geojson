@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "hardenbergstrasse",
+        "name": "Hardenbergstraße",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.133545828070973, 54.34160357825134]
+      }
+    }
+  ]
+}

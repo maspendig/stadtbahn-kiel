@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, shallowRef } from 'vue'
 import Map from 'ol/Map.js'
-import OSM from 'ol/source/OSM.js'
-import TileLayer from 'ol/layer/Tile.js'
-import ImageLayer from 'ol/layer/Image.js'
-import ImageArcGISRest from 'ol/source/ImageArcGISRest.js'
 import View from 'ol/View.js'
+import ImageLayer from 'ol/layer/Image.js'
+import TileLayer from 'ol/layer/Tile.js'
+import ImageArcGISRest from 'ol/source/ImageArcGISRest.js'
+import OSM from 'ol/source/OSM.js'
+import StationMarker from '@/components/StationMarker.vue'
 import 'ol/ol.css'
+
+const map = shallowRef<Map | null>(null)
 
 // create map onMounted to make sure the map div is already existing
 onMounted(() => {
-  new Map({
+  map.value = new Map({
     target: 'map',
     layers: [
       new TileLayer({
@@ -33,6 +36,7 @@ onMounted(() => {
 
 <template>
   <div id="map" />
+  <StationMarker :map="map" />
 </template>
 
 <style scoped>
@@ -40,5 +44,4 @@ onMounted(() => {
   width: 100%;
   height: 100vh;
 }
-
 </style>
