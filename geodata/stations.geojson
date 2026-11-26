@@ -765,6 +765,171 @@
           54.365853
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "samwerstrasse",
+        "name": "Samwerstraße",
+        "lines": "1;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.129612,
+          54.337667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "universitaet",
+        "name": "Universität",
+        "lines": "1;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.123402,
+          54.339093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "uni-sportstaetten",
+        "name": "Uni-Sportstätten",
+        "lines": "1;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.111154,
+          54.343259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "leibnitzstrasse",
+        "name": "Leibnitzstraße",
+        "lines": "1;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.108207,
+          54.344904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "torfende",
+        "name": "Torfende",
+        "lines": "1;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.105879,
+          54.355144
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "olshausenstrasse-100",
+        "name": "Olshausenstraße 100",
+        "lines": "1;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.105016,
+          54.348925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "projensdorf",
+        "name": "Projensdorf",
+        "lines": "4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.113312,
+          54.356366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "rehbenitzwinkel",
+        "name": "Rehbenitzwinkel",
+        "lines": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.103846,
+          54.356258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "schneiderkamp",
+        "name": "Schneiderkamp",
+        "lines": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.089614,
+          54.353469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "sylter-bogen",
+        "name": "Sylter Bogen",
+        "lines": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.081201,
+          54.359034
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "rungholtzplatz",
+        "name": "Rungholtzplatz",
+        "lines": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.076349,
+          54.361803
+        ]
+      }
     }
   ]
 }
