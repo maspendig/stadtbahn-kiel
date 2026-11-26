@@ -33,14 +33,12 @@ onMounted(() => {
       zoom: 13,
     }),
   })
-
-  ;(window as unknown as { __stadtbahnMap: Map }).__stadtbahnMap = map.value
 })
 </script>
 
 <template>
   <div id="map" />
-  <!-- <TrassenabschnitteLayer :map="map" /> -->
+  <TrassenabschnitteLayer :map="map" />
   <LinesLayer :map="map" />
   <StationMarker :map="map" />
 </template>
