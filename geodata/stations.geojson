@@ -10,7 +10,25 @@
       },
       "geometry": {
         "type": "Point",
-        "coordinates": [10.133545828070973, 54.34160357825134]
+        "coordinates": [
+          10.133545828070973,
+          54.34160357825134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "schulen-am-langsee",
+        "name": "Schulen am Langsee",
+        "lines": "2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.15803711,
+          54.30640324
+        ]
       }
     }
   ]

@@ -97,6 +97,7 @@ function setup (map: Map) {
     }),
     style: trassenStyle,
   })
+  trassenLayer.setZIndex(5)
 
   tooltipElement = document.createElement('div')
   tooltipElement.className = 'trassen-tooltip'

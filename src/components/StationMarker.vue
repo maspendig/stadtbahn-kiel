@@ -33,6 +33,7 @@ function setup (map: Map) {
     }),
     style: stationStyle,
   })
+  stationLayer.setZIndex(20)
 
   map.addLayer(stationLayer)
   currentMap = map
