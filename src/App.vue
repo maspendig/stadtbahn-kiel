@@ -7,6 +7,7 @@ import TileLayer from 'ol/layer/Tile.js'
 import ImageArcGISRest from 'ol/source/ImageArcGISRest.js'
 import OSM from 'ol/source/OSM.js'
 import StationMarker from '@/components/StationMarker.vue'
+import TrassenabschnitteLayer from '@/components/TrassenabschnitteLayer.vue'
 import 'ol/ol.css'
 
 const map = shallowRef<Map | null>(null)
@@ -31,11 +32,14 @@ onMounted(() => {
       zoom: 13,
     }),
   })
+
+  ;(window as unknown as { __stadtbahnMap: Map }).__stadtbahnMap = map.value
 })
 </script>
 
 <template>
   <div id="map" />
+  <TrassenabschnitteLayer :map="map" />
   <StationMarker :map="map" />
 </template>
 
