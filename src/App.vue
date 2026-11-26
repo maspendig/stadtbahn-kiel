@@ -6,10 +6,9 @@ import ImageLayer from 'ol/layer/Image.js'
 import TileLayer from 'ol/layer/Tile.js'
 import ImageArcGISRest from 'ol/source/ImageArcGISRest.js'
 import OSM from 'ol/source/OSM.js'
-import LinesLayer from '@/components/LinesLayer.vue'
 import StationMarker from '@/components/StationMarker.vue'
-import TrassenabschnitteLayer from '@/components/TrassenabschnitteLayer.vue'
 import 'ol/ol.css'
+import LinesLayer from "@/components/LinesLayer.vue";
 
 const map = shallowRef<Map | null>(null)
 
@@ -38,7 +37,6 @@ onMounted(() => {
 
 <template>
   <div id="map" />
-  <TrassenabschnitteLayer :map="map" />
   <LinesLayer :map="map" />
   <StationMarker :map="map" />
 </template>

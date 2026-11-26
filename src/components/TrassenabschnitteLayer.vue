@@ -15,21 +15,6 @@ const props = defineProps<{ map: Map | null }>()
 const TRASSEN_WFS_URL =
   '/geoserver/stadtbahn/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=stadtbahn:trassenabschnitte&outputFormat=application/json'
 
-const defaultStyle = new Style({
-  stroke: new Stroke({
-    color: '#333333',
-    width: 2,
-    lineDash: [8, 6],
-  }),
-})
-
-const hoverStyle = new Style({
-  stroke: new Stroke({
-    color: '#d81e05',
-    width: 4,
-  }),
-})
-
 let hoveredFeature: FeatureLike | null = null
 let trassenLayer: VectorLayer<VectorSource> | null = null
 let tooltipElement: HTMLDivElement | null = null
@@ -37,7 +22,16 @@ let tooltip: Overlay | null = null
 let currentMap: Map | null = null
 
 function trassenStyle (feature: FeatureLike): Style {
-  return feature === hoveredFeature ? hoverStyle : defaultStyle
+  const hovered = feature === hoveredFeature
+
+  return new Style({
+    zIndex: hovered ? 1000 : 0,
+    stroke: new Stroke({
+      color: hovered ? '#d81e05' : '#374151',
+      width: hovered ? 7 : 4,
+      lineDash: hovered ? undefined : [8, 5],
+    }),
+  })
 }
 
 function clearHover () {
@@ -100,12 +94,11 @@ function setup (map: Map) {
   trassenLayer.setZIndex(5)
 
   tooltipElement = document.createElement('div')
-  tooltipElement.className = 'trassen-tooltip'
-
+  tooltipElement.className = 'whitespace-nowrap rounded bg-white px-2 py-1 text-[13px] font-semibold text-gray-900 shadow-md pointer-events-none'
   tooltip = new Overlay({
     element: tooltipElement,
-    positioning: 'bottom-center',
-    offset: [0, -12],
+    positioning: 'top-center',
+    offset: [0, 14],
     stopEvent: false,
   })
 
@@ -159,17 +152,3 @@ onBeforeUnmount(teardown)
 <template>
   <slot />
 </template>
-
-<style>
-.trassen-tooltip {
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
-  color: #111827;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-}
-</style>

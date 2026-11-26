@@ -30,6 +30,741 @@
           54.30640324
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "schauspielhaus",
+        "name": "Schauspielhaus",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.133746,
+          54.339062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "ansgarkirche",
+        "name": "Ansgarkirche",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.133377,
+          54.335226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "schauenburgerstrasse",
+        "name": "Schauenburgerstraße",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.132655,
+          54.33283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "dreiecksplatz",
+        "name": "Dreiecksplatz",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.132265,
+          54.330036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "lorenzendamm",
+        "name": "Lorenzendamm",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.135547,
+          54.325706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "martensdamm",
+        "name": "Martensdamm",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.135689,
+          54.32352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "andreas-gayk-strasse",
+        "name": "Andreas-Gayk-Straße",
+        "lines": "1;2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.133859,
+          54.318932
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "hauptbahnhof",
+        "name": "Hauptbahnhof",
+        "lines": "1;2;3;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.131296,
+          54.315734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "hummelwiese",
+        "name": "Hummelwiese",
+        "lines": "1;2;3;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.127775,
+          54.311231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "gablenzbruecke",
+        "name": "Gablenzbrücke",
+        "lines": "1;2;3;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.134938,
+          54.309792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "kvg-betrieshof-werftstrasse",
+        "name": "KVG-Betrieshof Werftstraße",
+        "lines": "1;2;3;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.138894,
+          54.31046
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "karlstal",
+        "name": "Karlstal",
+        "lines": "1;2;3;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.145214,
+          54.310498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "alfons-jonas-platz",
+        "name": "Alfons-Jonas-Platz",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.148027,
+          54.313689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "hdw",
+        "name": "HDW",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.151779,
+          54.316002
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "franziusstrasse",
+        "name": "Franziusstrasse",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.165911,
+          54.319365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "ellerbeker-markt",
+        "name": "Ellerbeker Markt",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.169076,
+          54.323139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "seefisch-markt",
+        "name": "Seefisch Markt",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.178842,
+          54.325256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "wellingdorf",
+        "name": "Wellingdorf",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.186448,
+          54.326128
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "tiefe-allee",
+        "name": "Tiefe Allee",
+        "lines": "1;3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.190698,
+          54.328198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "luederitzstrasse",
+        "name": "Lüderitzstraße",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.190862,
+          54.335326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "dietrichsdorf",
+        "name": "Dietrichsdorf",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.195148,
+          54.336378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "haw-kiel",
+        "name": "HAW Kiel",
+        "lines": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.178249,
+          54.332462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "zentralbibliothek-der-haw-kiel",
+        "name": "Zentralbibliothek der HAW Kiel",
+        "lines": "1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.179352,
+          54.329999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "helmholtzstrasse-ost",
+        "name": "Helmholtzstraße Ost",
+        "lines": "2;4"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.149987,
+          54.309089
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "sophienhoehe",
+        "name": "Sophienhöhe",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.164172,
+          54.301537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "villacher-strasse",
+        "name": "Villacher Straße",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.170332,
+          54.297653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "weinberg",
+        "name": "Weinberg",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.180895,
+          54.30121
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "andreas-hofer-platz",
+        "name": "Andreas-Hofer-Platz",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.183607,
+          54.29796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "teplitzer-allee",
+        "name": "Teplitzer Allee",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.185598,
+          54.292832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "illerweg",
+        "name": "Illerweg",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.187482,
+          54.288575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "isarweg",
+        "name": "Isarweg",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.1943,
+          54.288796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "ziegelteich",
+        "name": "Ziegelteich",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.1319,
+          54.318842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "exerzierplatz",
+        "name": "Exerzierplatz",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.127286,
+          54.320897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "wilhelmsplatz",
+        "name": "Wilhelmsplatz",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.121065,
+          54.32268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "dehnckestrasse",
+        "name": "Dehnckestraße",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.105205,
+          54.327551
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "daimlerstrasse",
+        "name": "Daimlerstraße",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.079645,
+          54.323657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "goeteborgring",
+        "name": "Göteborgring",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.062993,
+          54.325379
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "stockholmstrasse",
+        "name": "Stockholmstraße",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.057878,
+          54.325852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "kurt-schumacher-platz",
+        "name": "Kurt-Schumacher-Platz",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.052428,
+          54.322644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "aalborgring",
+        "name": "Aalborgring",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.047692,
+          54.315854
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "mettenhof",
+        "name": "Mettenhof",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.047364,
+          54.31243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "odensestrasse",
+        "name": "Odensestraße",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.049897,
+          54.315343
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "westring",
+        "name": "Westring",
+        "lines": "3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.113055,
+          54.325089
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "belvedere",
+        "name": "Belvedere",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.133101,
+          54.345382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "hanssenstrasse",
+        "name": "Hanssenstraße",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.132402,
+          54.349677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "elendsredder",
+        "name": "Elendsredder",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.131146,
+          54.354417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "knorrstrasse",
+        "name": "Knorrstraße",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.130325,
+          54.357736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "auberg",
+        "name": "Auberg",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.131318,
+          54.361805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "station_id": "wik",
+        "name": "Wik",
+        "lines": "2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.131224,
+          54.365853
+        ]
+      }
     }
   ]
 }

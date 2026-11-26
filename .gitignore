@@ -7,3 +7,6 @@ coverage
 geoserver-data/
 geodata/*.gpkg
 geodata/*.gpkg-journal
+
+__pycache__/
+*.pyc
