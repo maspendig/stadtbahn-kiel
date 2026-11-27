@@ -365,3 +365,132 @@ function resolveLines (
 		? lines
 		: null
 }
+
+export type RouteSegment = {
+	lineId: string
+	lineName: string
+	lineColor: string
+	coordinates: [number, number][]
+}
+
+type LineProjection = {
+	segmentIndex: number
+	point: [number, number]
+	measure: number
+}
+
+export function sliceLineBetweenStations (
+	coordinates: [number, number][],
+	from: [number, number],
+	to: [number, number],
+): [number, number][] {
+	const fromProjection = projectOnLine(coordinates, from)
+	const toProjection = projectOnLine(coordinates, to)
+
+	if (!fromProjection || !toProjection) {
+		return []
+	}
+
+	if (fromProjection.measure <= toProjection.measure) {
+		return sliceForward(coordinates, fromProjection, toProjection)
+	}
+
+	return sliceForward(coordinates, toProjection, fromProjection).reverse()
+}
+
+function projectOnLine (
+	coordinates: [number, number][],
+	point: [number, number],
+): LineProjection | null {
+	if (coordinates.length < 2) {
+		return null
+	}
+
+	const [lon, lat] = point
+	let bestDistance = Number.POSITIVE_INFINITY
+	let bestProjection: LineProjection | null = null
+	let cumulative = 0
+
+	for (let index = 0; index < coordinates.length - 1; index++) {
+		const start = coordinates[index]
+		const end = coordinates[index + 1]
+
+		if (!start || !end) {
+			continue
+		}
+
+		const originLat = (start[1] + end[1]) / 2
+		const [ax, ay] = toLocalMeters(start[0], start[1], originLat)
+		const [bx, by] = toLocalMeters(end[0], end[1], originLat)
+		const [px, py] = toLocalMeters(lon, lat, originLat)
+		const vx = bx - ax
+		const vy = by - ay
+		const wx = px - ax
+		const wy = py - ay
+		const denominator = vx * vx + vy * vy
+		const t = denominator === 0
+			? 0
+			: Math.max(0, Math.min(1, (wx * vx + wy * vy) / denominator))
+		const closest: [number, number] = [
+			start[0] + t * (end[0] - start[0]),
+			start[1] + t * (end[1] - start[1]),
+		]
+		const distance = haversineMeters(point, closest)
+		const segmentLength = haversineMeters(start, end)
+
+		if (distance < bestDistance) {
+			bestDistance = distance
+			bestProjection = {
+				segmentIndex: index,
+				point: closest,
+				measure: cumulative + t * segmentLength,
+			}
+		}
+
+		cumulative += segmentLength
+	}
+
+	return bestProjection
+}
+
+function sliceForward (
+	coordinates: [number, number][],
+	from: LineProjection,
+	to: LineProjection,
+): [number, number][] {
+	const result: [number, number][] = [from.point]
+
+	for (let index = from.segmentIndex + 1; index <= to.segmentIndex; index++) {
+		const coordinate = coordinates[index]
+
+		if (coordinate) {
+			result.push(coordinate)
+		}
+	}
+
+	result.push(to.point)
+
+	return result.filter((coordinate, index) => {
+		const previous = result[index - 1]
+		return !previous || previous[0] !== coordinate[0] || previous[1] !== coordinate[1]
+	})
+}
+
+function toLocalMeters (lon: number, lat: number, originLat: number): [number, number] {
+	return [
+		lon * 111320 * Math.cos((originLat * Math.PI) / 180),
+		lat * 110574,
+	]
+}
+
+function haversineMeters (a: [number, number], b: [number, number]): number {
+	const radius = 6371008.8
+	const lon1 = (a[0] * Math.PI) / 180
+	const lat1 = (a[1] * Math.PI) / 180
+	const lon2 = (b[0] * Math.PI) / 180
+	const lat2 = (b[1] * Math.PI) / 180
+	const h = Math.sin((lat2 - lat1) / 2) ** 2 +
+		Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2
+
+	return 2 * radius * Math.asin(Math.sqrt(h))
+}

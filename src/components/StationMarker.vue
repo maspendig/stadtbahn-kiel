@@ -19,7 +19,7 @@ import { useTransitStore } from '@/stores/transit'
 const props = defineProps<{ map: Map | null }>()
 
 const transitStore = useTransitStore()
-const { stations } = storeToRefs(transitStore)
+const { stations, selectedStationId } = storeToRefs(transitStore)
 
 let hoveredFeature: FeatureLike | null = null
 let stationLayer: VectorLayer<VectorSource> | null = null
@@ -51,13 +51,40 @@ function syncStations () {
 }
 
 function stationStyle (feature: FeatureLike): Style {
+  const selected = String(feature.get('station_id') ?? '') === selectedStationId.value
+
   return new Style({
     image: new Circle({
-      radius: feature === hoveredFeature ? 7 : 5.5,
+      radius: selected ? 8 : feature === hoveredFeature ? 7 : 5.5,
       fill: new Fill({ color: '#ffffff' }),
-      stroke: new Stroke({ color: '#111111', width: 2 }),
+      stroke: new Stroke({
+        color: selected ? '#2563eb' : '#111111',
+        width: selected ? 3 : 2,
+      }),
     }),
   })
+}
+
+function handleClick (event: MapBrowserEvent) {
+  if (!currentMap || !stationLayer) {
+    return
+  }
+
+  const feature = currentMap.forEachFeatureAtPixel(
+    event.pixel,
+    (candidate) => candidate,
+    {
+      layerFilter: (candidateLayer) => candidateLayer === stationLayer,
+      hitTolerance: 10,
+    },
+  )
+
+  if (feature) {
+    transitStore.selectStation(String(feature.get('station_id') ?? ''))
+    return
+  }
+
+  transitStore.closeStation()
 }
 
 function clearHover () {
@@ -126,6 +153,7 @@ function setup (map: Map) {
   map.addLayer(stationLayer)
   map.addOverlay(tooltip)
   map.on('pointermove', handlePointerMove)
+  map.on('singleclick', handleClick)
   map.getViewport()?.addEventListener('mouseleave', clearHover)
   currentMap = map
 
@@ -138,6 +166,7 @@ function teardown () {
   }
 
   currentMap.un('pointermove', handlePointerMove)
+  currentMap.un('singleclick', handleClick)
   currentMap.getViewport()?.removeEventListener('mouseleave', clearHover)
 
   if (tooltip) {
@@ -170,6 +199,7 @@ watch(
 )
 
 watch(stations, syncStations)
+watch(selectedStationId, () => stationLayer?.changed())
 
 onBeforeUnmount(teardown)
 </script>

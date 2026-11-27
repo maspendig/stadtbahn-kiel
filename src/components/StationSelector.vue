@@ -134,5 +134,14 @@ watch([startId, destinationId], () => {
     >
       {{ routeError }}
     </p>
+
+    <button
+      type="button"
+      class="mt-4 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+      :disabled="!startId && !destinationId"
+      @click="transitStore.resetRouting()"
+    >
+      Routing zurücksetzen
+    </button>
   </section>
 </template>

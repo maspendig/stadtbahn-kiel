@@ -16,7 +16,7 @@ import { useTransitStore } from '@/stores/transit'
 const props = defineProps<{ map: Map | null }>()
 
 const transitStore = useTransitStore()
-const { lines } = storeToRefs(transitStore)
+const { lines, route } = storeToRefs(transitStore)
 
 let hoveredFeature: FeatureLike | null = null
 let lineLayer: VectorLayer<VectorSource> | null = null
@@ -48,11 +48,16 @@ function syncLines () {
 }
 
 function lineStyle (feature: FeatureLike): Style {
+  const hovered = feature === hoveredFeature
+  const routeActive = Boolean(route.value)
+
   return new Style({
-    zIndex: feature === hoveredFeature ? 1000 : 0,
+    zIndex: hovered && !routeActive ? 1000 : 0,
     stroke: new Stroke({
-      color: String(feature.get('color') ?? '#8a660d'),
-      width: feature === hoveredFeature ? 8 : 5,
+      color: routeActive
+        ? hovered ? '#6b7280' : '#9ca3af'
+        : String(feature.get('color') ?? '#8a660d'),
+      width: hovered ? 8 : 5,
     }),
   })
 }
@@ -167,6 +172,7 @@ watch(
 )
 
 watch(lines, syncLines)
+watch(route, () => lineLayer?.changed())
 
 onBeforeUnmount(teardown)
 </script>

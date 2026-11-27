@@ -4,9 +4,11 @@ import { computed, ref, shallowRef } from 'vue'
 import {
 	buildAdjacency,
 	findRouteBfs,
+	sliceLineBetweenStations,
 	type AdjacencyGraph,
 	type LineStationRow,
 	type RouteResult,
+	type RouteSegment,
 } from '@/lib/routing'
 
 export type TransitStation = {
@@ -156,12 +158,72 @@ export const useTransitStore = defineStore('transit', () => {
 	const destinationId = ref('')
 	const route = ref<RouteResult | null>(null)
 	const routeError = ref('')
+	const selectedStationId = ref('')
 	const loading = ref(false)
 	const error = ref('')
 	const graph = shallowRef<AdjacencyGraph | null>(null)
 	let pendingLoad: Promise<void> | null = null
 
 	const isLoaded = computed(() => stations.value.length > 0 && lines.value.length > 0)
+	const selectedStation = computed(() =>
+		stations.value.find((station) => station.id === selectedStationId.value) ?? null,
+	)
+	const routeSegments = computed<RouteSegment[]>(() => {
+		const currentRoute = route.value
+
+		if (!currentRoute) {
+			return []
+		}
+
+		const stationById = new Map(stations.value.map((station) => [station.id, station]))
+		const lineById = new Map(lines.value.map((line) => [line.id, line]))
+
+		return currentRoute.edges.flatMap((edge, index) => {
+			const fromStationId = currentRoute.stationIds[index]
+
+			if (!fromStationId) {
+				return []
+			}
+
+			const fromStation = stationById.get(fromStationId)
+			const toStation = stationById.get(edge.toStationId)
+			const line = lineById.get(edge.lineId)
+
+			if (!fromStation || !toStation || !line) {
+				return []
+			}
+
+			const coordinates = sliceLineBetweenStations(
+				line.coordinates,
+				fromStation.lonLat,
+				toStation.lonLat,
+			)
+
+			return coordinates.length > 1
+				? [{
+					lineId: edge.lineId,
+					lineName: edge.lineName,
+					lineColor: edge.lineColor,
+					coordinates,
+				}]
+				: []
+		})
+	})
+
+	const selectedStationLines = computed(() => {
+		const station = selectedStation.value
+
+		if (!station) {
+			return []
+		}
+
+		const lineById = new Map(lines.value.map((line) => [line.id, line]))
+
+		return station.lineIds
+			.map((lineId) => lineById.get(lineId))
+			.filter((line): line is TransitLine => Boolean(line))
+			.sort((a, b) => Number(a.id) - Number(b.id))
+	})
 
 	async function fetchTransitData () {
 		loading.value = true
@@ -200,6 +262,38 @@ export const useTransitStore = defineStore('transit', () => {
 		await pendingLoad
 	}
 
+	function selectStation (stationId: string) {
+		selectedStationId.value = stationId
+	}
+
+	function closeStation () {
+		selectedStationId.value = ''
+	}
+
+	function resetRouting () {
+		startId.value = ''
+		destinationId.value = ''
+		route.value = null
+		routeError.value = ''
+		selectedStationId.value = ''
+	}
+
+	function setStart (stationId: string) {
+		if (destinationId.value === stationId) {
+			destinationId.value = ''
+		}
+
+		startId.value = stationId
+	}
+
+	function setDestination (stationId: string) {
+		if (startId.value === stationId) {
+			startId.value = ''
+		}
+
+		destinationId.value = stationId
+	}
+
 	async function calculateRoute () {
 		route.value = null
 		routeError.value = ''
@@ -236,10 +330,19 @@ export const useTransitStore = defineStore('transit', () => {
 		destinationId,
 		route,
 		routeError,
+		selectedStationId,
+		selectedStation,
+		selectedStationLines,
+		routeSegments,
 		loading,
 		error,
 		isLoaded,
 		load,
+		selectStation,
+		closeStation,
+		resetRouting,
+		setStart,
+		setDestination,
 		calculateRoute,
 	}
 })

@@ -8,9 +8,11 @@ import ImageArcGISRest from 'ol/source/ImageArcGISRest.js'
 import OSM from 'ol/source/OSM.js'
 import { defaults as defaultControls } from 'ol/control/defaults.js'
 import StationMarker from '@/components/StationMarker.vue'
+import StationInfoBox from '@/components/StationInfoBox.vue'
 import StationSelector from '@/components/StationSelector.vue'
 import 'ol/ol.css'
 import LinesLayer from '@/components/LinesLayer.vue'
+import RouteLayer from '@/components/RouteLayer.vue'
 import { useTransitStore } from '@/stores/transit'
 
 const map = shallowRef<Map | null>(null)
@@ -51,8 +53,10 @@ onMounted(() => {
 <template>
   <div id="map" />
   <StationSelector />
+  <StationInfoBox />
   <LinesLayer :map="map" />
   <StationMarker :map="map" />
+  <RouteLayer :map="map" />
 </template>
 
 <style scoped>
