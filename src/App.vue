@@ -6,9 +6,11 @@ import ImageLayer from 'ol/layer/Image.js'
 import TileLayer from 'ol/layer/Tile.js'
 import ImageArcGISRest from 'ol/source/ImageArcGISRest.js'
 import OSM from 'ol/source/OSM.js'
+import { defaults as defaultControls } from 'ol/control/defaults.js'
 import StationMarker from '@/components/StationMarker.vue'
+import StationSelector from '@/components/StationSelector.vue'
 import 'ol/ol.css'
-import LinesLayer from "@/components/LinesLayer.vue";
+import LinesLayer from '@/components/LinesLayer.vue'
 
 const map = shallowRef<Map | null>(null)
 
@@ -16,6 +18,13 @@ const map = shallowRef<Map | null>(null)
 onMounted(() => {
   map.value = new Map({
     target: 'map',
+    controls: defaultControls({
+      zoomOptions: {
+        className: 'ol-zoom top-auto! left-auto! bottom-8! right-4!',
+        zoomInClassName: 'ol-zoom-in',
+        zoomOutClassName: 'ol-zoom-out',
+      },
+    }),
     layers: [
       new TileLayer({
         source: new OSM(),
@@ -37,6 +46,7 @@ onMounted(() => {
 
 <template>
   <div id="map" />
+  <StationSelector />
   <LinesLayer :map="map" />
   <StationMarker :map="map" />
 </template>
