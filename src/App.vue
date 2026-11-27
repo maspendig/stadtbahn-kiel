@@ -52,7 +52,7 @@ onMounted(() => {
 
 <template>
   <div id="map" />
-  <StationSelector />
+  <StationSelector :map="map" />
   <StationInfoBox />
   <LinesLayer :map="map" />
   <StationMarker :map="map" />
