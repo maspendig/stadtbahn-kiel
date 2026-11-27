@@ -1,20 +1,31 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { computed, onMounted, ref } from 'vue'
-import { useStationsStore } from '@/stores/stations'
+import { computed, watch } from 'vue'
+import { useTransitStore } from '@/stores/transit'
 
-const stationsStore = useStationsStore()
-const { stations, loading, error } = storeToRefs(stationsStore)
-
-const startId = ref('')
-const destinationId = ref('')
+const transitStore = useTransitStore()
+const {
+  stations,
+  startId,
+  destinationId,
+  route,
+  routeError,
+  loading: dataLoading,
+  error: dataError,
+} = storeToRefs(transitStore)
 
 const selectClass =
   'w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 disabled:cursor-not-allowed disabled:bg-gray-100'
 
-const canChoose = computed(() => !loading.value && !error.value && stations.value.length > 0)
+const canChoose = computed(() =>
+  !dataLoading.value
+  && !dataError.value
+  && stations.value.length > 0,
+)
 
-onMounted(stationsStore.load)
+watch([startId, destinationId], () => {
+  void transitStore.calculateRoute()
+})
 </script>
 
 <template>
@@ -86,16 +97,42 @@ onMounted(stationsStore.load)
     </div>
 
     <p
-      v-if="loading"
+      v-if="dataLoading"
       class="mt-3 text-xs text-gray-500"
     >
-      Stationen werden geladen …
+      Netzwerkdaten werden geladen …
     </p>
     <p
-      v-else-if="error"
+      v-else-if="dataError"
       class="mt-3 text-xs text-red-600"
     >
-      {{ error }}
+      {{ dataError }}
+    </p>
+
+    <div
+      v-if="route"
+      class="mt-4 border-t border-gray-200 pt-3"
+    >
+      <p class="text-xs font-medium text-gray-900">
+        {{ route.stationIds.length }} Stationen ·
+        {{ route.transferCount === 1 ? '1 Umstieg' : `${route.transferCount} Umstiege` }}
+      </p>
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        <span
+          v-for="line in route.lines"
+          :key="line.lineId"
+          class="rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
+          :style="{ backgroundColor: line.lineColor }"
+        >
+          {{ line.lineName }}
+        </span>
+      </div>
+    </div>
+    <p
+      v-else-if="routeError"
+      class="mt-3 text-xs text-red-600"
+    >
+      {{ routeError }}
     </p>
   </section>
 </template>

@@ -11,8 +11,10 @@ import StationMarker from '@/components/StationMarker.vue'
 import StationSelector from '@/components/StationSelector.vue'
 import 'ol/ol.css'
 import LinesLayer from '@/components/LinesLayer.vue'
+import { useTransitStore } from '@/stores/transit'
 
 const map = shallowRef<Map | null>(null)
+const transitStore = useTransitStore()
 
 // create map onMounted to make sure the map div is already existing
 onMounted(() => {
@@ -41,6 +43,8 @@ onMounted(() => {
       zoom: 13,
     }),
   })
+
+  void transitStore.load()
 })
 </script>
 

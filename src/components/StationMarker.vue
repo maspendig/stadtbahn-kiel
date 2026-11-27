@@ -14,12 +14,12 @@ import Circle from 'ol/style/Circle.js'
 import Fill from 'ol/style/Fill.js'
 import Stroke from 'ol/style/Stroke.js'
 import Style from 'ol/style/Style.js'
-import { useStationsStore } from '@/stores/stations'
+import { useTransitStore } from '@/stores/transit'
 
 const props = defineProps<{ map: Map | null }>()
 
-const stationsStore = useStationsStore()
-const { stations } = storeToRefs(stationsStore)
+const transitStore = useTransitStore()
+const { stations } = storeToRefs(transitStore)
 
 let hoveredFeature: FeatureLike | null = null
 let stationLayer: VectorLayer<VectorSource> | null = null
@@ -42,7 +42,7 @@ function syncStations () {
       geometry: new Point(fromLonLat(station.lonLat)),
       station_id: station.id,
       name: station.name,
-      lines: station.lines,
+      lines: station.lineIds,
     })
     feature.setId(station.id)
 
@@ -129,7 +129,6 @@ function setup (map: Map) {
   map.getViewport()?.addEventListener('mouseleave', clearHover)
   currentMap = map
 
-  void stationsStore.load()
   syncStations()
 }
 

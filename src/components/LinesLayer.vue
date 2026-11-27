@@ -1,29 +1,51 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import { onBeforeUnmount, watch } from 'vue'
 import Feature, { type FeatureLike } from 'ol/Feature.js'
 import type Map from 'ol/Map.js'
 import type MapBrowserEvent from 'ol/MapBrowserEvent.js'
+import LineString from 'ol/geom/LineString.js'
 import Overlay from 'ol/Overlay.js'
-import GeoJSON from 'ol/format/GeoJSON.js'
 import VectorLayer from 'ol/layer/Vector.js'
 import VectorSource from 'ol/source/Vector.js'
-import { toLonLat } from 'ol/proj.js'
+import { fromLonLat } from 'ol/proj.js'
 import Stroke from 'ol/style/Stroke.js'
 import Style from 'ol/style/Style.js'
+import { useTransitStore } from '@/stores/transit'
 
 const props = defineProps<{ map: Map | null }>()
 
-const LINES_WFS_URL =
-  '/geoserver/stadtbahn/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=stadtbahn:lines&outputFormat=application/json'
+const transitStore = useTransitStore()
+const { lines } = storeToRefs(transitStore)
 
 let hoveredFeature: FeatureLike | null = null
 let lineLayer: VectorLayer<VectorSource> | null = null
 let tooltipElement: HTMLDivElement | null = null
 let tooltip: Overlay | null = null
-let feedbackElement: HTMLDivElement | null = null
-let feedback: Overlay | null = null
-let feedbackTimeout: ReturnType<typeof setTimeout> | null = null
 let currentMap: Map | null = null
+
+function syncLines () {
+  const source = lineLayer?.getSource()
+
+  if (!source) {
+    return
+  }
+
+  source.clear()
+  hoveredFeature = null
+  tooltip?.setPosition(undefined)
+  source.addFeatures(lines.value.map((line) => {
+    const feature = new Feature({
+      geometry: new LineString(line.coordinates.map((coordinate) => fromLonLat(coordinate))),
+      line_id: line.id,
+      name: line.name,
+      color: line.color,
+    })
+    feature.setId(line.id)
+
+    return feature
+  }))
+}
 
 function lineStyle (feature: FeatureLike): Style {
   return new Style({
@@ -84,10 +106,7 @@ function handlePointerMove (event: MapBrowserEvent) {
 
 function setup (map: Map) {
   lineLayer = new VectorLayer({
-    source: new VectorSource({
-      url: LINES_WFS_URL,
-      format: new GeoJSON({ featureProjection: 'EPSG:3857' }),
-    }),
+    source: new VectorSource(),
     style: lineStyle,
   })
   lineLayer.setZIndex(10)
@@ -101,21 +120,13 @@ function setup (map: Map) {
     stopEvent: false,
   })
 
-  feedbackElement = document.createElement('div')
-  feedbackElement.className = 'whitespace-nowrap rounded bg-gray-900/90 px-2 py-1 text-[13px] font-semibold text-white shadow-md pointer-events-none'
-  feedback = new Overlay({
-    element: feedbackElement,
-    positioning: 'bottom-center',
-    offset: [0, -14],
-    stopEvent: false,
-  })
-
   map.addLayer(lineLayer)
   map.addOverlay(tooltip)
-  map.addOverlay(feedback)
   map.on('pointermove', handlePointerMove)
   map.getViewport()?.addEventListener('mouseleave', clearHover)
   currentMap = map
+
+  syncLines()
 }
 
 function teardown () {
@@ -126,28 +137,14 @@ function teardown () {
   currentMap.un('pointermove', handlePointerMove)
   currentMap.getViewport()?.removeEventListener('mouseleave', clearHover)
 
-  if (feedbackTimeout) {
-    clearTimeout(feedbackTimeout)
-    feedbackTimeout = null
-  }
-
   if (tooltip) {
     currentMap.removeOverlay(tooltip)
     tooltip.setMap(null)
     tooltip = null
   }
 
-  if (feedback) {
-    currentMap.removeOverlay(feedback)
-    feedback.setMap(null)
-    feedback = null
-  }
-
   tooltipElement?.remove()
   tooltipElement = null
-
-  feedbackElement?.remove()
-  feedbackElement = null
 
   if (lineLayer) {
     currentMap.removeLayer(lineLayer)
@@ -168,6 +165,8 @@ watch(
   },
   { immediate: true },
 )
+
+watch(lines, syncLines)
 
 onBeforeUnmount(teardown)
 </script>
