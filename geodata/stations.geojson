@@ -36,7 +36,7 @@
       "properties": {
         "station_id": "schauspielhaus",
         "name": "Schauspielhaus",
-        "lines": "1;2;4"
+        "lines": "2"
       },
       "geometry": {
         "type": "Point",

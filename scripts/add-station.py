@@ -73,7 +73,7 @@ def main():
         handle.write('\n')
 
     print(f'Added {args.name} ({station_id}) at [{args.lng}, {args.lat}] for lines {lines}.')
-    print('Run ./scripts/import-stations.sh to publish the updated stations.')
+    print('Run ./scripts/import-stadtbahn-gpkg.sh to rebuild and publish the GeoPackage.')
 
 
 if __name__ == '__main__':
