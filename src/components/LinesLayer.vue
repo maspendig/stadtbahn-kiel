@@ -82,77 +82,6 @@ function handlePointerMove (event: MapBrowserEvent) {
   tooltip?.setPosition(event.coordinate)
 }
 
-function copyText (text: string): Promise<void> {
-  if (navigator.clipboard?.writeText) {
-    return navigator.clipboard.writeText(text)
-  }
-
-  const textarea = document.createElement('textarea')
-  textarea.value = text
-  textarea.style.position = 'fixed'
-  textarea.style.opacity = '0'
-  document.body.appendChild(textarea)
-  textarea.select()
-  document.execCommand('copy')
-  textarea.remove()
-
-  return Promise.resolve()
-}
-
-function showFeedback (text: string, coordinate: number[]) {
-  if (feedbackElement) {
-    feedbackElement.textContent = text
-  }
-
-  feedback?.setPosition(coordinate)
-
-  if (feedbackTimeout) {
-    clearTimeout(feedbackTimeout)
-  }
-
-  feedbackTimeout = setTimeout(() => {
-    feedback?.setPosition(undefined)
-    feedbackTimeout = null
-  }, 1800)
-}
-
-async function handleSingleClick (event: MapBrowserEvent) {
-  if (!currentMap || !lineLayer) {
-    return
-  }
-
-  const feature = currentMap.forEachFeatureAtPixel(
-    event.pixel,
-    (candidate) => candidate,
-    {
-      layerFilter: (candidateLayer) => candidateLayer === lineLayer,
-      hitTolerance: 8,
-    },
-  )
-
-  const geometry = feature instanceof Feature ? feature.getGeometry() : undefined
-
-  if (!geometry) {
-    return
-  }
-
-  const closestPoint = geometry.getClosestPoint(event.coordinate)
-  const [lon, lat] = toLonLat(closestPoint)
-
-  if (lon === undefined || lat === undefined) {
-    return
-  }
-
-  const text = `${lat.toFixed(6)} ${lon.toFixed(6)}`
-
-  try {
-    await copyText(text)
-    showFeedback(`Copied: ${text}`, closestPoint)
-  } catch {
-    showFeedback('Copy failed', closestPoint)
-  }
-}
-
 function setup (map: Map) {
   lineLayer = new VectorLayer({
     source: new VectorSource({
@@ -185,7 +114,6 @@ function setup (map: Map) {
   map.addOverlay(tooltip)
   map.addOverlay(feedback)
   map.on('pointermove', handlePointerMove)
-  map.on('singleclick', handleSingleClick)
   map.getViewport()?.addEventListener('mouseleave', clearHover)
   currentMap = map
 }
@@ -196,7 +124,6 @@ function teardown () {
   }
 
   currentMap.un('pointermove', handlePointerMove)
-  currentMap.un('singleclick', handleSingleClick)
   currentMap.getViewport()?.removeEventListener('mouseleave', clearHover)
 
   if (feedbackTimeout) {
