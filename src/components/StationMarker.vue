@@ -1,27 +1,54 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import { onBeforeUnmount, watch } from 'vue'
 import type { FeatureLike } from 'ol/Feature.js'
+import Feature from 'ol/Feature.js'
 import type Map from 'ol/Map.js'
 import type MapBrowserEvent from 'ol/MapBrowserEvent.js'
+import Point from 'ol/geom/Point.js'
 import Overlay from 'ol/Overlay.js'
-import GeoJSON from 'ol/format/GeoJSON.js'
 import VectorLayer from 'ol/layer/Vector.js'
 import VectorSource from 'ol/source/Vector.js'
+import { fromLonLat } from 'ol/proj.js'
 import Circle from 'ol/style/Circle.js'
 import Fill from 'ol/style/Fill.js'
 import Stroke from 'ol/style/Stroke.js'
 import Style from 'ol/style/Style.js'
+import { useStationsStore } from '@/stores/stations'
 
 const props = defineProps<{ map: Map | null }>()
 
-const STATIONS_WFS_URL =
-  '/geoserver/stadtbahn/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=stadtbahn:stations&outputFormat=application/json'
+const stationsStore = useStationsStore()
+const { stations } = storeToRefs(stationsStore)
 
 let hoveredFeature: FeatureLike | null = null
 let stationLayer: VectorLayer<VectorSource> | null = null
 let tooltipElement: HTMLDivElement | null = null
 let tooltip: Overlay | null = null
 let currentMap: Map | null = null
+
+function syncStations () {
+  const source = stationLayer?.getSource()
+
+  if (!source) {
+    return
+  }
+
+  source.clear()
+  hoveredFeature = null
+  tooltip?.setPosition(undefined)
+  source.addFeatures(stations.value.map((station) => {
+    const feature = new Feature({
+      geometry: new Point(fromLonLat(station.lonLat)),
+      station_id: station.id,
+      name: station.name,
+      lines: station.lines,
+    })
+    feature.setId(station.id)
+
+    return feature
+  }))
+}
 
 function stationStyle (feature: FeatureLike): Style {
   return new Style({
@@ -82,10 +109,7 @@ function handlePointerMove (event: MapBrowserEvent) {
 
 function setup (map: Map) {
   stationLayer = new VectorLayer({
-    source: new VectorSource({
-      url: STATIONS_WFS_URL,
-      format: new GeoJSON({ featureProjection: 'EPSG:3857' }),
-    }),
+    source: new VectorSource(),
     style: stationStyle,
   })
   stationLayer.setZIndex(100)
@@ -104,6 +128,9 @@ function setup (map: Map) {
   map.on('pointermove', handlePointerMove)
   map.getViewport()?.addEventListener('mouseleave', clearHover)
   currentMap = map
+
+  void stationsStore.load()
+  syncStations()
 }
 
 function teardown () {
@@ -142,6 +169,8 @@ watch(
   },
   { immediate: true },
 )
+
+watch(stations, syncStations)
 
 onBeforeUnmount(teardown)
 </script>

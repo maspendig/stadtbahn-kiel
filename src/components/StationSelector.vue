@@ -1,28 +1,11 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import { computed, onMounted, ref } from 'vue'
+import { useStationsStore } from '@/stores/stations'
 
-type Station = {
-  id: string
-  name: string
-}
+const stationsStore = useStationsStore()
+const { stations, loading, error } = storeToRefs(stationsStore)
 
-type StationFeature = {
-  properties: {
-    station_id?: string
-    name?: string
-  }
-}
-
-type StationCollection = {
-  features: StationFeature[]
-}
-
-const STATIONS_WFS_URL =
-  '/geoserver/stadtbahn/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=stadtbahn:stations&outputFormat=application/json'
-
-const stations = ref<Station[]>([])
-const loading = ref(true)
-const error = ref('')
 const startId = ref('')
 const destinationId = ref('')
 
@@ -31,29 +14,7 @@ const selectClass =
 
 const canChoose = computed(() => !loading.value && !error.value && stations.value.length > 0)
 
-onMounted(async () => {
-  try {
-    const response = await fetch(STATIONS_WFS_URL)
-
-    if (!response.ok) {
-      throw new Error(`Stationen konnten nicht geladen werden (${response.status})`)
-    }
-
-    const data = (await response.json()) as StationCollection
-
-    stations.value = data.features
-      .map((feature) => ({
-        id: String(feature.properties.station_id ?? ''),
-        name: String(feature.properties.name ?? ''),
-      }))
-      .filter((station) => station.id && station.name)
-      .sort((a, b) => a.name.localeCompare(b.name, 'de'))
-  } catch (cause) {
-    error.value = cause instanceof Error ? cause.message : 'Stationen konnten nicht geladen werden'
-  } finally {
-    loading.value = false
-  }
-})
+onMounted(stationsStore.load)
 </script>
 
 <template>
