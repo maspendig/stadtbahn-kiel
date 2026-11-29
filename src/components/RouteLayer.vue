@@ -8,9 +8,13 @@ import Point from 'ol/geom/Point.js'
 import VectorLayer from 'ol/layer/Vector.js'
 import VectorSource from 'ol/source/Vector.js'
 import { fromLonLat } from 'ol/proj.js'
+import Circle from 'ol/style/Circle.js'
+import Fill from 'ol/style/Fill.js'
 import Icon from 'ol/style/Icon.js'
 import Stroke from 'ol/style/Stroke.js'
 import Style from 'ol/style/Style.js'
+import flagIcon from '@/assets/icons/flag-checkered.svg'
+import playWhiteIcon from '@/assets/icons/play-white.svg'
 import { useTransitStore } from '@/stores/transit'
 
 const props = defineProps<{ map: Map | null }>()
@@ -35,25 +39,8 @@ let routeLayer: VectorLayer<VectorSource> | null = null
 let markerLayer: VectorLayer<VectorSource> | null = null
 let currentMap: Map | null = null
 
-function svgIcon (svg: string): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-}
-
-const START_ICON = svgIcon(`
-  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-    <circle cx="16" cy="16" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
-    <path d="M12.5 9.5 23 16 12.5 22.5Z" fill="#ffffff"/>
-  </svg>
-`)
-
-const FINISH_ICON = svgIcon(`
-  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-    <circle cx="16" cy="16" r="14" fill="#ffffff" stroke="#111827" stroke-width="2"/>
-    <path d="M11 8v16" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M11 9h11v7H11z" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
-    <path d="M11 9h3.5v3.5H11zM18 12.5h4V16h-4z" fill="#111827"/>
-  </svg>
-`)
+const START_ICON = playWhiteIcon
+const FINISH_ICON = flagIcon
 
 function routeStyle (feature: FeatureLike): Style[] {
   return [
@@ -72,13 +59,28 @@ function routeStyle (feature: FeatureLike): Style[] {
   ]
 }
 
-function markerStyle (feature: FeatureLike): Style {
-  return new Style({
-    image: new Icon({
-      src: feature.get('kind') === 'start' ? START_ICON : FINISH_ICON,
-      anchor: [0.5, 0.5],
+function markerStyle (feature: FeatureLike): Style[] {
+  const start = feature.get('kind') === 'start'
+
+  return [
+    new Style({
+      image: new Circle({
+        radius: 16,
+        fill: new Fill({ color: start ? '#16a34a' : '#ffffff' }),
+        stroke: new Stroke({
+          color: start ? '#ffffff' : '#111827',
+          width: 2,
+        }),
+      }),
     }),
-  })
+    new Style({
+      image: new Icon({
+        src: start ? START_ICON : FINISH_ICON,
+        scale: 0.75,
+        anchor: [0.5, 0.5],
+      }),
+    }),
+  ]
 }
 
 function syncRoute () {
