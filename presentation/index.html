@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light rail simulator — Presentation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="viewport">
+    <main class="stage" id="stage">
+      <section class="slide title-slide">
+        <p class="eyebrow">Geographical web applications</p>
+        <h1>Light rail<br>simulator</h1>
+        <p class="title-sub">An interactive map for the planned Kiel light rail network.</p>
+        <div class="title-meta">
+          <span>WiSe 26/27</span>
+          <span>Maximilian Spendig | 924624</span>
+        </div>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">Project goals</p>
+          <h2>What the application should achieve</h2>
+        </header>
+        <ol class="goals">
+          <li>
+            <span class="goal-num">01</span>
+            <p>Find a public layer that shows the planned light rail (Stadtbahn) lines for Kiel.</p>
+          </li>
+          <li>
+            <span class="goal-num">02</span>
+            <p>Show the different lines in different colours on the map.</p>
+          </li>
+          <li>
+            <span class="goal-num">03</span>
+            <p>Select two points — on the same or on different lines. The application zooms to the start and moves the map along the line (or multiple lines if a change is needed) to the destination.</p>
+          </li>
+        </ol>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">Context</p>
+          <h2>What is the Kiel light rail?</h2>
+          <p class="slide-sub">The Stadtbahn Kiel is a planned light rail network for the city.</p>
+        </header>
+        <div class="two-col">
+          <ul class="bullets">
+            <li>Not built yet — the project is in the planning phase</li>
+            <li>Four planned lines connect districts, the university and the city centre</li>
+            <li>The public planning data contains 18 route sections and 62 stations</li>
+            <li>The goal is to connect important places with a fast and frequent rail service</li>
+            <li>The application makes the planned network visible and explorable</li>
+          </ul>
+          <aside class="stats-card">
+            <div class="stat">
+              <strong>4</strong>
+              <span>planned lines</span>
+            </div>
+            <div class="stat">
+              <strong>62</strong>
+              <span>stations</span>
+            </div>
+            <div class="stat">
+              <strong>18</strong>
+              <span>route sections</span>
+            </div>
+            <p class="stats-note">Numbers taken from the public planning data used in this project.</p>
+          </aside>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">Context</p>
+          <h2>What is the Kiel light rail?</h2>
+          <p class="slide-sub">The Stadtbahn Kiel is a planned light rail network for the city.</p>
+        </header>
+        <div class="two-col">
+          <ul class="bullets">
+            <li>Not built yet — the project is in the planning phase</li>
+            <li>Four planned lines connect districts, the university and the city centre</li>
+            <li>The public planning data contains 18 route sections and 62 stations</li>
+            <li>The goal is to connect important places with a fast and frequent rail service</li>
+            <li>The application makes the planned network visible and explorable</li>
+          </ul>
+          <figure class="figure">
+            <img src="../docs/network-map.png" alt="Planned Kiel light rail network with four coloured lines and all stations">
+          </figure>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">01 · Public layer</p>
+          <h2>The city publishes the planned routes</h2>
+          <p class="slide-sub">The starting point was the public Kiel map service.</p>
+        </header>
+        <div class="two-col image-col">
+          <ul class="bullets">
+            <li>The city of Kiel provides an ArcGIS map service for the planned light rail</li>
+            <li>It contains the planned route sections (Trassenabschnitte)</li>
+            <li>The service can be used directly from the browser</li>
+            <li>It served as the original source for the track geometry</li>
+          </ul>
+          <aside class="side-note">
+            <p class="side-note-label">Public data source</p>
+            <p class="side-note-title">Kiel Stadtplan · ArcGIS REST</p>
+            <p class="side-note-body">Planned route sections, stations and line information — directly available in the browser.</p>
+          </aside>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">01 · Public layer</p>
+          <h2>Halfway through, the service went down</h2>
+          <p class="slide-sub">The public layer became unavailable during the project.</p>
+        </header>
+        <div class="two-col image-col">
+          <figure class="figure">
+            <img src="../docs/wartungsarbeiten.png" alt="Maintenance notice from the Kiel map service">
+            <figcaption>The public Kiel map service during maintenance.</figcaption>
+          </figure>
+          <div class="stack">
+            <ul class="bullets">
+              <li>The map service showed a maintenance notice instead of map data</li>
+              <li>The route data was no longer reachable through the public endpoint</li>
+              <li>The project now depended on an external service</li>
+            </ul>
+            <div class="result-box">
+              <p class="result-label">Wayback Machine</p>
+              <p>The Internet Archive had saved the GeoJSON of the tracks, so the route data could be recovered from that snapshot.</p>
+            </div>
+          </div>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide architecture-slide">
+        <header class="slide-head">
+          <p class="eyebrow">Private solution</p>
+          <h2>A private GeoServer</h2>
+          <p class="slide-sub">The external dependency was replaced with a local feature server.</p>
+        </header>
+        <div class="two-col image-col">
+          <ul class="bullets">
+            <li>GeoServer runs locally in Docker or Podman</li>
+            <li>It serves the recovered track data as WFS</li>
+            <li>The data lives in a GeoPackage in the repository</li>
+            <li>The frontend only needs the local GeoServer endpoint</li>
+            <li>The public map service is now only used for the background map</li>
+          </ul>
+          <figure class="figure">
+            <img src="../docs/architecture.png" alt="Architecture overview: GeoServer, frontend and public map service">
+          </figure>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">The problem</p>
+          <h2>The raw tracks mix several lines</h2>
+          <p class="slide-sub">A public route section is not the same as a single line.</p>
+        </header>
+        <div class="two-col image-col">
+          <div class="stack">
+            <ul class="bullets">
+              <li>The public layer contains track segments, not line geometries</li>
+              <li>Abschnitt 4 contains tracks of Line 4 and Line 1</li>
+              <li>A single section cannot be coloured or routed as one line</li>
+              <li>The sections must be split into line-specific parts</li>
+            </ul>
+            <div class="problem-note">
+              <div class="line-badges">
+                <span class="line-chip" style="--line-color:#86145a">Line 4</span>
+                <span class="line-chip" style="--line-color:#284b85">Line 1</span>
+              </div>
+              <p>Both lines share tracks in Abschnitt 4 — but each line needs its own geometry.</p>
+            </div>
+          </div>
+          <figure class="figure">
+            <img src="../docs/trassenabschnitte.png" alt="Uncut section 4 containing tracks for multiple lines">
+            <figcaption>Uncut Abschnitt 4 — one geometry, multiple lines.</figcaption>
+          </figure>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">Data preparation</p>
+          <h2>Importing and cutting the tracks</h2>
+          <p class="slide-sub">The route sections had to be split and made usable per line.</p>
+        </header>
+        <div class="two-col image-col">
+          <ul class="bullets">
+            <li>Import the recovered GeoJSON into a GeoPackage</li>
+            <li>Section 4 is split at junctions into subsections such as 4a</li>
+            <li>Each resulting part is assigned to a single line — for example Line 4 or Line 1</li>
+            <li>Result: clean line geometries and a station sequence for routing</li>
+          </ul>
+          <figure class="figure">
+            <img src="../docs/trassenabschnitte_cutted.png" alt="Map of light rail section 4a after cutting">
+            <figcaption>Section 4a — a cut subsection used for the line data.</figcaption>
+          </figure>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">02 · Visualisation</p>
+          <h2>The lines in the frontend</h2>
+          <p class="slide-sub">Vue 3 and OpenLayers turn the GeoServer data into an interactive map.</p>
+        </header>
+        <div class="two-col image-col">
+          <ul class="bullets">
+            <li>Four lines with their own colours</li>
+            <li>62 stations shown as points on the map</li>
+            <li>The public layer provides no station data, so the stations were added manually to GeoServer</li>
+            <li>Feature data loaded from GeoServer via WFS</li>
+            <li>Start and destination stations selected in the panel</li>
+            <li>An OpenStreetMap background provides the city context</li>
+          </ul>
+          <figure class="figure">
+            <img src="../docs/frontend.png" alt="The running light rail simulator frontend with four coloured lines">
+            <figcaption>The running application with four lines and 62 stations.</figcaption>
+          </figure>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide">
+        <header class="slide-head">
+          <p class="eyebrow">03 · Routing</p>
+          <h2>Routing with BFS</h2>
+          <p class="slide-sub">Stations become nodes and adjacent stops become edges.</p>
+        </header>
+        <div class="two-col">
+          <ul class="bullets">
+            <li>BFS finds the path with the fewest station-to-station hops</li>
+            <li>All edges have the same weight: one hop to the next station</li>
+            <li>The app then selects the lines with the fewest transfers</li>
+            <li>Runtime O(V + E): fast, deterministic and easy to maintain</li>
+            <li>Alternative: Dijkstra or A* only for weighted edges such as travel time or frequency</li>
+          </ul>
+          <aside class="bfs-card">
+            <p class="bfs-title">BFS</p>
+            <p class="bfs-runtime">O(V + E)</p>
+            <p class="bfs-caption">Breadth-first search on the station graph</p>
+            <svg class="bfs-graph" viewBox="0 0 420 190" role="img" aria-label="Breadth-first search explores the graph level by level">
+              <line x1="64" y1="98" x2="176" y2="52"></line>
+              <line x1="64" y1="98" x2="176" y2="144"></line>
+              <line x1="200" y1="52" x2="316" y2="98"></line>
+              <line x1="200" y1="144" x2="316" y2="98"></line>
+              <circle cx="52" cy="98" r="22"></circle>
+              <circle cx="188" cy="52" r="22"></circle>
+              <circle cx="188" cy="144" r="22"></circle>
+              <circle cx="328" cy="98" r="22"></circle>
+              <text x="52" y="104">S</text>
+              <text x="188" y="58">A</text>
+              <text x="188" y="150">B</text>
+              <text x="328" y="104">Z</text>
+              <text class="graph-caption" x="52" y="150">start</text>
+              <text class="graph-caption" x="328" y="150">goal</text>
+            </svg>
+          </aside>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide demo-slide">
+        <p class="eyebrow">04 · Demo</p>
+        <div class="demo-center">
+          <h1 class="demo-word">DEMO</h1>
+          <a class="repo-link" href="https://github.com/maspendig/stadtbahn-kiel">https://github.com/maspendig/stadtbahn-kiel</a>
+        </div>
+        <span class="page"></span>
+      </section>
+
+      <section class="slide summary-slide">
+        <p class="eyebrow">05 · Questions</p>
+        <h2>What was built</h2>
+        <ul class="bullets summary-list">
+          <li>Public route data was recovered and published with a private GeoServer</li>
+          <li>Visualised four lines and 62 stations in the frontend</li>
+          <li>Added BFS-based routing and a flyover along the route</li>
+        </ul>
+        <p class="closing">Questions?</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="hud" aria-hidden="true">
+    <span id="counter">01 / 13</span>
+    <span class="hud-hint">← → navigate · F fullscreen · P print</span>
+  </div>
+
+  <script src="deck.js"></script>
+</body>
+</html>
