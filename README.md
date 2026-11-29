@@ -11,8 +11,8 @@ data is served by GeoServer via WFS from a single GeoPackage
 
 ## Requirements
 
-- Node.js `^22.18.0` or `>=24.12.0`
-- Docker with Docker Compose (or Podman with a `docker` shim)
+- Node.js `>=24`
+- Docker with Docker Compose
 
 ## Build and run the frontend
 
