@@ -22,6 +22,7 @@ const transitStore = useTransitStore()
 onMounted(() => {
   map.value = new Map({
     target: 'map',
+    keyboardEventTarget: document,
     controls: defaultControls({
       zoomOptions: {
         className: 'ol-zoom top-auto! left-auto! bottom-8! right-4!',
@@ -51,7 +52,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <div id="map" />
+  <div
+    id="map"
+    tabindex="0"
+  />
   <StationSelector :map="map" />
   <StationInfoBox />
   <LinesLayer :map="map" />
