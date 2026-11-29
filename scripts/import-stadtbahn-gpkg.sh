@@ -34,6 +34,18 @@ if ! curl -fsS "${AUTH[@]}" "$GEOSERVER_URL/rest/about/version.json" >/dev/null;
   exit 1
 fi
 
+echo "Ensuring full WFS coordinate precision..."
+SETTINGS_JSON="$(mktemp)"
+if curl -fsS "${AUTH[@]}" "$GEOSERVER_URL/rest/settings.json" -o "$SETTINGS_JSON"; then
+  sed -i -E 's/"numDecimals": *[0-9]+/"numDecimals": 7/' "$SETTINGS_JSON"
+  curl -fsS "${AUTH[@]}" \
+    -X PUT \
+    -H 'Content-Type: application/json' \
+    --data-binary "@$SETTINGS_JSON" \
+    "$GEOSERVER_URL/rest/settings" >/dev/null
+fi
+rm -f "$SETTINGS_JSON"
+
 echo "Ensuring workspace '$WORKSPACE' exists..."
 if ! curl -fsS "${AUTH[@]}" "$GEOSERVER_URL/rest/workspaces/$WORKSPACE.json" >/dev/null 2>&1; then
   curl -fsS "${AUTH[@]}" \
