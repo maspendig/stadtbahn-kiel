@@ -17,7 +17,11 @@ GEOPACKAGE="$SOURCE_DIR/stadtbahn.gpkg"
 
 AUTH=(-u "$GEOSERVER_USER:$GEOSERVER_PASSWORD")
 
-"$ROOT_DIR/scripts/build-stadtbahn-gpkg.py"
+if [[ ! -f "$GEOPACKAGE" ]]; then
+  echo "GeoPackage '$GEOPACKAGE' not found." >&2
+  echo "Add it to geodata/ or build it with scripts/build-stadtbahn-gpkg.py." >&2
+  exit 1
+fi
 
 if ! docker inspect "$GEOSERVER_CONTAINER" >/dev/null 2>&1; then
   echo "GeoServer container '$GEOSERVER_CONTAINER' is not running." >&2
