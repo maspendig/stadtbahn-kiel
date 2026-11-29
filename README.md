@@ -1,48 +1,65 @@
-# .
+# Stadtbahn Kiel
 
-This template should help get you started developing with Vue 3 in Vite.
+Interactive web map for the planned Stadtbahn network in Kiel. It visualizes
+lines, stations and route sections, lets you pick a start and destination
+station, calculates a route, and offers an animated flyover along the selected
+route.
 
-## Recommended IDE Setup
+The frontend is built with Vue 3, Vite, TypeScript, Pinia and OpenLayers. Map
+data is served by GeoServer via WFS from a single GeoPackage
+(`geodata/stadtbahn.gpkg`).
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Requirements
 
-## Recommended Browser Setup
+- Node.js `^22.18.0` or `>=24.12.0`
+- Docker with Docker Compose (or Podman with a `docker` shim)
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Build and run the frontend
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+The development server proxies `/geoserver` to `http://127.0.0.1:8080`.
+
+For a production build:
 
 ```sh
 npm run build
+npm run preview
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## Start GeoServer with the GeoPackage
+
+Start GeoServer:
+
+```sh
+docker compose up -d
+```
+
+Then import the GeoPackage and publish the layers:
+
+```sh
+./scripts/import-stadtbahn-gpkg.sh
+```
+
+The script copies the existing `geodata/stadtbahn.gpkg` into the running
+GeoServer container, creates the `stadtbahn` workspace and GeoPackage
+datastore, and publishes the `lines`, `stations`, `trassenabschnitte` and
+`station_lines` layers.
+
+To rebuild the GeoPackage from the GeoJSON sources instead, run
+`scripts/build-stadtbahn-gpkg.py` beforehand (requires Python 3 and Docker
+for the GDAL image).
+
+GeoServer is available at <http://localhost:8080/geoserver> (default login:
+`admin` / `geoserver`). Re-run the import script whenever the GeoPackage
+changes or the container is recreated.
+
+## Lint and type-check
 
 ```sh
 npm run lint
+npm run type-check
 ```
